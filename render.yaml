@@ -1,0 +1,33 @@
+# Render.com 원클릭 배포 (API + PostgreSQL)
+# https://render.com → New Blueprint → 이 저장소 연결
+services:
+  - type: web
+    name: ocd-api
+    runtime: docker
+    plan: free
+    dockerfilePath: docker/Dockerfile.api
+    dockerContext: .
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: API_PORT
+        value: 4000
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ocd-db
+          property: connectionString
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: CORS_ORIGIN
+        sync: false
+      - key: API_PUBLIC_URL
+        sync: false
+
+databases:
+  - name: ocd-db
+    plan: free
+    databaseName: ocd_budget
+    user: ocd

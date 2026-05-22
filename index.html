@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="refresh" content="0; url=./html/index.html" />
+  <title>조직역량개발비 관리 시스템</title>
+  <script>
+    (function () {
+      var isPages = location.hostname.includes('github.io');
+      var parts = location.pathname.split('/').filter(Boolean);
+      var repo = parts[0] || '';
+      if (isPages && repo && !repo.endsWith('.html')) {
+        location.replace('/' + repo + '/');
+        return;
+      }
+      location.replace('./html/index.html');
+    })();
+  </script>
+</head>
+<body>
+  <p>앱으로 이동 중… <a href="./html/index.html">여기를 클릭</a></p>
+  <p>GitHub Pages를 사용 중이라면 저장소 Settings → Pages → Source: <strong>GitHub Actions</strong> 로 설정하세요.</p>
+</body>
+</html>
